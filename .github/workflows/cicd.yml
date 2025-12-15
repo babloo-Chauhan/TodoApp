@@ -1,0 +1,28 @@
+name: MERN CI/CD TodoApp Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  backend:
+    name: Deploy Backend to Render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy Hook
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+      - name: Done
+        run: echo "Backend Deploy Triggered! "
+
+
+  frontend:
+    name: Deploy Admin Panel to Netlify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify Build Hook
+        run: |
+          curl -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"
+      - name: Done
+        run: echo "Admin Deploy Triggered! "
