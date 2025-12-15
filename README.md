@@ -1,6 +1,6 @@
 # MERN Todo App with Authentication
 
-A full‑stack **MERN Todo Application** with **JWT authentication**, built as an interview‑ready assignment.
+A full‑stack **MERN Todo Application** with **JWT authentication**.
 
 ---
 
