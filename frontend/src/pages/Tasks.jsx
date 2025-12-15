@@ -53,10 +53,10 @@ export default function Tasks() {
                  My Tasks
             </h2>
 
-            {/* TWO COLUMN LAYOUT */}
+            
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
 
-                {/* LEFT: ADD / UPDATE */}
+               
                 <div className="bg-white p-6 rounded-xl shadow-lg">
                     <h3 className="text-xl font-semibold mb-4">
                         {editingId ? "Edit Task" : "Add Task"}
@@ -73,7 +73,7 @@ export default function Tasks() {
                     />
                 </div>
 
-                {/* RIGHT: SEARCH + LIST */}
+             
                 <div className="bg-white p-6 rounded-xl shadow-lg">
                     <h3 className="text-xl font-semibold mb-4">
                         Task List

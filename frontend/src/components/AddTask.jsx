@@ -1,3 +1,5 @@
+import { toast } from "react-toastify";
+
 export default function AddTask({
     title,
     setTitle,
@@ -7,6 +9,26 @@ export default function AddTask({
     onAdd,
     onUpdate,
 }) {
+    const handleAdd = () => {
+        if (!title.trim()) {
+            toast.warning("Task title is required ");
+            return;
+        }
+
+        onAdd();
+        toast.success("Task added successfully ");
+    };
+
+    const handleUpdate = () => {
+        if (!title.trim()) {
+            toast.warning("Task title is required ");
+            return;
+        }
+
+        onUpdate();
+        toast.success("Task updated successfully ");
+    };
+
     return (
         <div className="space-y-2 mb-4">
             <input
@@ -25,14 +47,14 @@ export default function AddTask({
 
             {editingId ? (
                 <button
-                    onClick={onUpdate}
+                    onClick={handleUpdate}
                     className="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600"
                 >
                     Update Task
                 </button>
             ) : (
                 <button
-                    onClick={onAdd}
+                    onClick={handleAdd}
                     className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600"
                 >
                     Add Task

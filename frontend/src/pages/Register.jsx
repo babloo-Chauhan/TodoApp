@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../services/api";
 import { useNavigate, Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function Register() {
     const [name, setName] = useState("");
@@ -12,10 +13,14 @@ export default function Register() {
         e.preventDefault();
         try {
             await API.post("/auth/register", { name, email, password });
+
+            toast.success("Registration successful ");
             navigate("/login");
         } catch (err) {
-            alert("Registration failed");
-            console.log("error", err)
+            toast.error(
+                err.response?.data?.message || "Registration failed "
+            );
+            console.error(err);
         }
     };
 
@@ -26,7 +31,7 @@ export default function Register() {
                 className="bg-white p-6 rounded-xl shadow-lg w-full max-w-sm"
             >
                 <h2 className="text-2xl font-bold text-center mb-6">
-                     Register
+                    Register
                 </h2>
 
                 <input

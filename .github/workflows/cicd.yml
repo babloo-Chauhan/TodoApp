@@ -18,7 +18,7 @@ jobs:
 
 
   frontend:
-    name: Deploy Admin Panel to Netlify
+    name: Deploy Frontend to Netlify
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Netlify Build Hook

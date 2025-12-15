@@ -26,12 +26,12 @@ export default function Navbar() {
                         >
                             Login
                         </Link>
-                        {/* <Link
+                        <Link
                             to="/register"
                             className="hover:text-green-400 transition"
                         >
                             Register
-                        </Link> */}
+                        </Link>
                     </>
                 ) : (
                     <button

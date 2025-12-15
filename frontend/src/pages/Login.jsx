@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../services/api";
 import { useNavigate, Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function Login() {
     const [email, setEmail] = useState("");
@@ -12,10 +13,12 @@ export default function Login() {
         try {
             const res = await API.post("/auth/login", { email, password });
             localStorage.setItem("token", res.data.token);
+
+            toast.success("Login successful ");
             navigate("/");
         } catch (err) {
-            alert("Invalid credentials");
-            console.log("error",err)
+            toast.error("Invalid email or password ");
+            console.error(err);
         }
     };
 

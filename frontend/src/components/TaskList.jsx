@@ -1,3 +1,5 @@
+import { toast } from "react-toastify";
+
 export default function TaskList({
     tasks,
     search,
@@ -12,8 +14,24 @@ export default function TaskList({
             task.description.toLowerCase().includes(search.toLowerCase())
     );
 
+    const handleToggle = async (task) => {
+        await onToggle(task);
+        toast.success(
+            task.status === "pending"
+                ? "Task marked as completed "
+                : "Task marked as pending "
+        );
+    };
+
+    const handleDelete = async (id) => {
+        if (!window.confirm("Delete this task?")) return;
+        await onDelete(id);
+        toast.error("Task deleted ");
+    };
+
     return (
         <>
+            {/* SEARCH */}
             <input
                 className="w-full mb-4 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-400"
                 placeholder="Search tasks..."
@@ -21,6 +39,7 @@ export default function TaskList({
                 onChange={(e) => setSearch(e.target.value)}
             />
 
+            {/* LIST */}
             <ul className="space-y-3">
                 {filteredTasks.length === 0 ? (
                     <p className="text-center text-gray-500">No tasks found</p>
@@ -52,9 +71,10 @@ export default function TaskList({
                                 </span>
                             </div>
 
+                            {/* ACTIONS */}
                             <div className="flex gap-4 mt-2 text-sm">
                                 <button
-                                    onClick={() => onToggle(task)}
+                                    onClick={() => handleToggle(task)}
                                     className="text-purple-500 hover:underline"
                                 >
                                     Toggle
@@ -68,7 +88,7 @@ export default function TaskList({
                                 </button>
 
                                 <button
-                                    onClick={() => onDelete(task._id)}
+                                    onClick={() => handleDelete(task._id)}
                                     className="text-red-500 hover:underline"
                                 >
                                     Delete
